@@ -1,0 +1,13 @@
+PROYECTO: Sistema de Gestión de Boliranas
+AUTOR: Sebastian Cano
+PROGRAMA: Análisis y Desarrollo de Software – SENA
+
+Repositorio oficial en GitHub:
+
+https://github.com/sebasgit412/sistema-boliranas-mysql
+
+El repositorio contiene:
+- Código fuente completo
+- Archivo README.md con instrucciones
+- Base de datos exportada (boliranas_db.sql)
+- Estructura completa del proyecto
