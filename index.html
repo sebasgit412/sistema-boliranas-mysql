@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolirana - Sistema de Consumos</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Librería para exportar a Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+<header>
+  <span id="activeUser"></span>
+  <button id="lockBtn" class="btn btn-lock" onclick="lockSystem()">🔒 Bloquear</button>
+</header>
+
+<main>
+
+<!-- ===== LOGIN ===== -->
+<section id="login" class="module">
+  <img src="assets/logo.png" class="big-logo login-logo">
+  <h2>Inicio de Sesión</h2>
+
+  <form id="loginForm">
+    <input id="l_doc" class="input-big" placeholder="Documento" required>
+    <input type="password" id="l_pass" class="input-big" placeholder="Contraseña" required>
+
+    <div class="button-group spaced">
+      <button type="submit" class="btn btn-big">Ingresar</button>
+      <button type="button" class="btn btn-outline" onclick="switchModule('register')">
+        Registrarse
+      </button>
+    </div>
+  </form>
+</section>
+
+
+<!-- ===== REGISTRO ===== -->
+<section id="register" class="module hidden">
+  <img src="assets/logo.png" class="big-logo login-logo">
+  <h2>Registro</h2>
+
+  <form id="registerForm">
+    <input id="r_name" class="input-big" placeholder="Nombre" required>
+    <input id="r_lastname" class="input-big" placeholder="Apellido" required>
+    <input id="r_doc" class="input-big" placeholder="Documento" required>
+    <input type="password" id="r_pass" class="input-big" placeholder="Contraseña" required>
+
+    <div class="button-group spaced">
+      <button type="submit" class="btn btn-big">Registrar</button>
+      <button type="button" class="btn btn-outline" onclick="switchModule('login')">
+        Volver
+      </button>
+    </div>
+  </form>
+</section>
+
+
+<!-- ===== INVENTARIO ===== -->
+<section id="inventory" class="module hidden">
+  <img src="assets/logo.png" class="big-logo login-logo">
+  <h2>Inventario</h2>
+
+  <form onsubmit="addProduct(event)">
+    <input id="p_ref" class="input-big" placeholder="Referencia" required>
+    <input type="number" id="p_qty" class="input-big" placeholder="Cantidad" required>
+    <input type="number" id="p_val" class="input-big" placeholder="Valor unitario" required>
+
+    <div class="button-group spaced">
+      <button type="submit" class="btn btn-big">Guardar</button>
+      <button type="button" class="btn btn-outline" onclick="exportInventory()">
+        📄 Exportar Inventario
+      </button>
+      <button type="button" class="btn btn-outline" onclick="switchModule('control')">
+        Volver
+      </button>
+    </div>
+  </form>
+
+  <div id="inventoryList" class="inventory-box"></div>
+</section>
+
+
+<!-- ===== CONTROL ===== -->
+<section id="control" class="module hidden">
+  <h2>Control de Consumos por Bolirana</h2>
+
+  <div class="button-group spaced">
+    <button class="btn btn-big" onclick="switchModule('inventory')">
+      📦 Inventario
+    </button>
+
+    <button class="btn btn-outline" onclick="generateDailyReport()">
+      📊 Reporte Diario
+    </button>
+  </div>
+
+  <div id="alertsBar" class="alert-bar"></div>
+  <div id="boliranasContainer"></div>
+</section>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
